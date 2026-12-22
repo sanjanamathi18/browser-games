@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" ,flexible>
+    <meta name="description"
+        content="Play the classic game of tic tac toe against the computer. Choose your move and see if you can beat the computer's choice!">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="layout">
+    <header>
+        <a href="games.html">Back to Game List</a>
+        <!-- make as dropdown -->
+        <h1>Welcome to Tic Tac Toe Game</h1>
+        <h3>Good luck!</h3>
+        <button id="theme-toggle" type="button" onclick="toggleColorScheme()">
+            Dark Mode
+        </button>
+    </header>
+    <main>
+        <div class="tictactoe">
+            <div id="user-choice">
+                <input type="text" id="symbol" placeholder="Enter you choice">
+            </div>
+            <div id="game-play">
+                <div id="startPlay">
+                    <input type="button" value="Play" id="startButton" onclick="startPlay()" />
+                </div>
+                <p id="result"></p>
+                <div id="board" class="board" aria-label="Tic Tac Toe board">
+                    <button class="square" id="square8" type="button" aria-label="0"></button>
+                    <button class="square" id="square0" type="button" aria-label="1"></button>
+                    <button class="square" id="square1" type="button" aria-label="2"></button>
+                    <button class="square" id="square2" type="button" aria-label="3"></button>
+                    <button class="square" id="square3" type="button" aria-label="4"></button>
+                    <button class="square" id="square4" type="button" aria-label="5"></button>
+                    <button class="square" id="square5" type="button" aria-label="6"></button>
+                    <button class="square" id="square6" type="button" aria-label="7"></button>
+                    <button class="square" id="square7" type="button" aria-label="8"></button>
+
+                </div>
+            </div>
+
+        </div>
+        <div id="restartGame">
+            <input type="button" value="Restart" id="restartButton" onclick="restartGame()" />
+        </div>
+
+    </main>
+    <canvas id="star-shower"></canvas>
+    <script src="main.js"></script>
+    <script src="tic-tac-toe.js"></script>
+</body>
+
+</html>

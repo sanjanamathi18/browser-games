@@ -1,0 +1,402 @@
+/* Color Palette */
+/* CSS Custom Properties for dynamic theme switching */
+/* Light mode */
+:root {
+  --background: #f7ebec;
+  --text: #1d1e2c;
+  --header: #1d1e2c;
+  --header-text: #f7ebec;
+  --nav: #59656f;
+  --link: #1d1e2c;
+  --card: #ddbdd5;
+  --aside: #f7ebec;
+  --lilac-ash: #ac9fbb;
+  --button-background: #59656f;
+  --button-text: #f7ebec;
+  --border: #1d1e2c;
+}
+
+/* Dark mode */
+body.dark-mode {
+  --background: #034544;
+  --text: #BFFCFC;
+  --header: #057675;
+  --header-text: #BFFCFC;
+  --nav: #034544;
+  --link: #851986;
+  --card: #07B0AF;
+  --aside: #034544;
+  --lilac-ash: #07B0AF;
+  --button-background: #057675;
+  --button-text: #BFFCFC;
+  --border: #BFFCFC;
+}
+
+/* General styling */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Base Layout */
+.layout {
+  width: 100%;
+  margin: 0;
+  line-height: 1.6;
+  background-color: var(--background);
+  color: var(--text);
+}
+.layout header {
+  width: 100%;
+  background-color: var(--header);
+  color: var(--header-text);
+  text-align: center;
+  padding: 30px 15px;
+  font-family: "Times New Roman", Times, serif;
+  margin-bottom: 20px;
+  position: relative;
+}
+@media (min-width: 600px) {
+  .layout header {
+    padding: 40px 20px;
+    margin-bottom: 30px;
+  }
+}
+@media (min-width: 800px) {
+  .layout header {
+    padding: 50px 20px;
+    margin-bottom: 40px;
+  }
+}
+.layout header a {
+  color: var(--header-text);
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  background-color: var(--button-background);
+  color: var(--button-text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1000;
+}
+#theme-toggle:hover {
+  opacity: 0.85;
+}
+
+/* Navigation */
+nav {
+  width: 100%;
+  background-color: var(--nav);
+  color: var(--header-text);
+  border-top: 1px solid var(--lilac-ash);
+  border-bottom: 1px solid var(--lilac-ash);
+  padding: 10px;
+  margin-bottom: 20px;
+}
+@media (min-width: 800px) {
+  nav {
+    margin-bottom: 30px;
+  }
+}
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+nav li {
+  width: 100%;
+}
+@media (min-width: 600px) {
+  nav li {
+    width: auto;
+  }
+}
+nav li a {
+  display: block;
+  width: 100%;
+  color: var(--header-text);
+  padding: 12px;
+  text-decoration: none;
+}
+@media (min-width: 600px) {
+  nav li a {
+    padding: 14px 16px;
+  }
+}
+nav li a:hover {
+  background-color: var(--header);
+}
+
+/* Game list */
+.game-list {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px;
+}
+@media (min-width: 600px) {
+  .game-list {
+    padding: 20px;
+  }
+}
+@media (min-width: 800px) {
+  .game-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 30px;
+  }
+}
+.game-list > article {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background-color: var(--card);
+  text-align: left;
+}
+@media (min-width: 600px) {
+  .game-list > article {
+    max-width: 600px;
+  }
+}
+@media (min-width: 800px) {
+  .game-list > article {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
+.game-list h2 {
+  margin-top: 0;
+  padding: 10px;
+  color: var(--text);
+  border-bottom: 2px solid var(--lilac-ash);
+}
+.game-list aside {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background-color: var(--aside);
+  border-left: 4px solid var(--lilac-ash);
+}
+.game-list aside h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.game-list a {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 10px;
+  color: var(--link);
+  overflow-wrap: break-word;
+}
+.game-list img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility rules */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+p,
+h1,
+h2,
+h3,
+a {
+  overflow-wrap: break-word;
+}
+
+/* Username input */
+#input-field,
+#user-choice {
+  margin-top: 30px;
+}
+
+#choice,
+#input-field,
+#user-choice {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.rps h1 {
+  margin-top: 50px;
+}
+
+/* Game result text */
+#result,
+#attempt,
+#tie,
+#myScore,
+#compScore,
+#finalResult {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Up Down game */
+.up-down div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 20px 0;
+}
+
+/* Game buttons */
+.rps button,
+.up-down button {
+  background-color: var(--button-background);
+  color: var(--button-text);
+  border: 2px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.rps button:hover,
+.up-down button:hover {
+  background-color: var(--header);
+}
+
+/* Game canvas */
+canvas {
+  border: 2px solid var(--border);
+}
+
+#star-shower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  background-color: transparent;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--header);
+  color: var(--header-text);
+}
+
+.tictactoe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Tic-Tac-Toe board */
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  background-color: var(--card);
+  border: 3px solid var(--text);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Individual squares */
+.square {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 120px;
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--text);
+  font-size: 4rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.square:hover {
+  background-color: var(--aside);
+}
+
+/* Start,Restart button */
+#startPlay,
+#restartGame {
+  display: flex;
+  justify-content: center;
+}
+
+#startButton,
+#restartButton {
+  padding: 0.7rem 1.5rem;
+  background-color: var(--nav);
+  color: var(--header-text);
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+#startButton:hover,
+#restartButton:hover {
+  background-color: var(--header);
+  transform: scale(1.05);
+}
+#startButton:active,
+#restartButton:active {
+  transform: scale(0.98);
+}/*# sourceMappingURL=style.css.map */

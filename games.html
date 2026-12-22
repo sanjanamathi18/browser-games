@@ -1,0 +1,104 @@
+<!-- Game list page with list of games and its description and link to games with new tab.
+same layout. top right - name and home page link
+list games - link and description / bootstrap, dl, aside, flexbox -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Game list page with list of games and its description and link to games with new tab.">
+    <title>Game List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="layout">
+    <header>
+        <a href="index.html">Home</a>
+        <h1>Welcome, <span style="font-style: italic;" id="username"></span></h1>
+        <h2>Which game would you like to play?</h2>
+        <button id="theme-toggle" type="button" onclick="toggleColorScheme()">
+            Dark Mode
+        </button>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#rock-paper-scissors">Rock Paper Scissors</a></li>
+            <li><a href="#tic-tac-toe">Tic Tac Toe</a></li>
+            <li><a href="#up-down">Up Down</a></li>
+            <li><a href="#number-guess">Number Guessing</a></li>
+
+
+        </ul>
+    </nav>
+    <main>
+        <section class="game-list">
+            <article id="rock-paper-scissors">
+                <h2> Rock Paper Scissors</h2>
+                <p>Play the classic game of Rock Paper Scissors against the computer. Choose your move and see if you
+                    can beat the computer's choice!</p>
+                <img src="rps.gif" width="320" height="240" alt="Rock Paper Scissors Game">
+                <aside>
+                    <h3>Instructions</h3>
+                    <p>Choose Rock, Paper, or Scissors to play against the computer.
+                        Rock beats Scissors, Scissors beats Paper, and Paper beats Rock. The game will keep track of
+                        your wins and losses.
+                    </p>
+                </aside>
+                <a href="rps.html" target="_blank">Play Rock Paper Scissors</a>
+            </article>
+            <article id="tic-tac-toe">
+                <h2>Tic Tac Toe</h2>
+                <p>Challenge the computer in a fast-paced battle of strategy on a classic 3x3 grid.</p>
+                </p>
+                <img src="tic-tac-toe.gif" width="320" height="240" alt="Tic Tac Toe Game">
+                <aside>
+                    <h3>Instructions</h3>
+                    <p>Take turns placing your mark (X or O) on a 3x3 grid. The first player to get three of their marks
+                        in a row (vertically, horizontally, or diagonally) wins the game.
+                        If all nine squares are filled without three in a row, the game ends in a draw.
+                    </p>
+                </aside>
+                <a href="tic-tac-toe.html" target="_blank">Play Tic Tac Toe</a>
+            </article>
+
+            <article id="up-down">
+                <h2>Up Down</h2>
+                <p>Play the exciting game of Up Down! How long can you stay alive?</p>
+                <aside>
+                    <h3>Instructions</h3>
+                    <p>How long can you stay alive?
+                        Push the buttons to move the red square up and down to avoid the obstacles. The longer you
+                        survive,
+                        the higher your score!
+                    </p>
+                </aside>
+                <!-- <a href="../html-pages/up-down.html" target="_blank">Play Up Down</a> -->
+            </article>
+
+            <article id="number-guess">
+                <h2>Number Guessing</h2>
+                <p>Try to guess the number the computer is thinking of in as few attempts as possible.</p>
+                <aside>
+                    <h3>Instructions</h3>
+                    <p>Try to guess the number the computer is thinking of in as few attempts as possible.
+                        You will be told if your guess is too high or too low. Correct guess will be counted as a
+                        win
+                        and the number of attempts will be displayed.
+                    </p>
+                </aside>
+                <!-- <a href="../html-pages/number-guess.html" target="_blank">Play Number Guessing</a> -->
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const username = localStorage.getItem("username");
+        document.getElementById("username").textContent = username;
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

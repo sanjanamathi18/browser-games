@@ -1,0 +1,51 @@
+<!-- rps game page -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" ,flexible>
+    <meta name="description"
+        content="Play the classic game of Rock Paper Scissors against the computer. Choose your move and see if you can beat the computer's choice!">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="layout">
+    <header>
+        <a href="games.html">Back to Game List</a>
+        <!-- make as dropdown -->
+        <h1>Welcome to Rock Paper Scissors Game</h1>
+        <h3>Good luck!</h3>
+        <button id="theme-toggle" type="button" onclick="toggleColorScheme()">
+            Dark Mode
+        </button>
+    </header>
+    <main>
+
+        <div class="rps">
+            <h1 id="text">Let's begin!</h1>
+            <div id="choice">
+                <button onclick="playRPS('Rock')">Rock</button>
+                <button onclick="playRPS('Paper')">Paper</button>
+                <button onclick="playRPS('Scissors')">Scissors</button>
+                <button id="quitGame" onclick="quitGame()">Quit</button>
+            </div>
+            <div id="result"></div>
+            <div id="attempt"></div>
+            <div id="tie"></div>
+            <div id="myScore"></div>
+            <div id="compScore"></div>
+            <div id="finalResult"></div>
+            <div id="exitCountdown"></div>
+        </div>
+    </main>
+
+    <canvas id="star-shower"></canvas>
+    <script src="main.js"></script>
+    <script src="rps.js"></script>
+
+</body>
+
+</html>

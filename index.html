@@ -1,0 +1,36 @@
+<!-- welcome to game hub - home page
+enter your name to start playing the game -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to game hub, enter your name to start playing the game.">
+    <title>Welcome to game hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="layout">
+    <header>
+        <h1>Welcome to Game Hub</h1>
+        <h2>Enter your name to start playing!</h2>
+        <button id="theme-toggle" type="button" onclick="toggleColorScheme()">
+            Dark Mode
+        </button>
+    </header>
+    <main>
+        <div id="input-field">
+            <input type="text" id="name" placeholder="Enter your name">
+            <button id="startGame" onclick="saveName()">Start Game</button>
+        </div>
+        <script src="main.js"></script>
+    </main>
+    <footer>
+        <p>&copy; 2026 Game Zone</p>
+        <p>Created by Sanjana</p>
+    </footer>
+
+</body>
+
+</html>
